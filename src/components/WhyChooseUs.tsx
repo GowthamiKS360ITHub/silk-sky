@@ -3,7 +3,7 @@ import { Layers, Globe, UserCheck, Zap, BadgeDollarSign } from "lucide-react";
 const reasons = [
   { icon: Layers, title: "One-Stop Solution", desc: "All travel needs under one roof" },
   { icon: Globe, title: "Global Network", desc: "Partners across 50+ countries" },
-  { icon: UserCheck, title: "Experienced Team", desc: "20+ multilingual professionals" },
+  { icon: UserCheck, title: "Experienced Team", desc: "20+ Multilingual professionals" },
   { icon: Zap, title: "Fast Response", desc: "Quick turnaround on all requests" },
   { icon: BadgeDollarSign, title: "Best Pricing", desc: "Competitive rates guaranteed" },
 ];
@@ -20,21 +20,21 @@ const WhyChooseUs = () => (
     <div className="container relative z-10">
      
       <div className="text-center max-w-3xl mx-auto mb-20">
-        <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">
+        <p className="text-gold font-semibold text-xl uppercase tracking-widest mb-3">
           Why Choose Us
         </p>
 
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground">
-          The <span className="text-gold">Solivare Advantage</span>
+        <h2 className="text-3xl md:text-5xl font-bold text-foreground font-sans">
+          The <span className="text-gold font-sans">Solivare Advantage</span>
         </h2>
 
-        <p className="mt-5 text-muted-foreground text-base md:text-lg">
+        <p className="mt-5 text-muted-foreground text-base md:text-lg font-sans">
           We combine global expertise, advanced technology, and personalized service
           to deliver seamless travel experiences.
         </p>
       </div>
 
-      {/* Cards */}
+  
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
         {reasons.map((r) => (
           <div
@@ -43,12 +43,12 @@ const WhyChooseUs = () => (
           >
             <div className="bg-card backdrop-blur-xl rounded-xl p-6 text-center h-full border border-white/10 shadow-md group-hover:shadow-2xl group-hover:-translate-y-2 transition-all duration-300">
               
-              {/* Icon */}
+          
               <div className="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 group-hover:bg-gold/20 transition-all duration-300">
                 <r.icon className="text-gold" size={28} />
               </div>
 
-              <h3 className="font-semibold text-foreground text-base mb-2">
+              <h3 className="font-semibold text-foreground text-base mb-2 font-sans">
                 {r.title}
               </h3>
 

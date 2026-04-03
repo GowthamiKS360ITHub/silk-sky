@@ -35,18 +35,18 @@ const AboutSection = () => (
       </div>
 
       <div>
-        <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">
+        <p className="text-gold font-semibold text-xl uppercase tracking-widest mb-3">
           About Us
         </p>
 
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-tight">
+        <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-tight font-sans">
           Leading Travel Management
-          <span className="block text-gold mt-2">
+          <span className="block text-gold mt-2 font-sans">
             From Maputo to the World
           </span>
         </h2>
 
-        <p className="mt-8 text-gray-700 text-lg leading-relaxed font-medium">
+        <p className="mt-8 text-gray-700 text-lg leading-relaxed font-medium font-sans">
           Solivare Trips is a leading travel management agency based in Maputo,
           Mozambique with global reach, dedicated to simplifying every aspect of
           your travel experience.
@@ -63,7 +63,7 @@ const AboutSection = () => (
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold text-foreground">
+                <h3 className="text-lg font-semibold text-foreground font-sans">
                   {card.title}
                 </h3>
                 <p className="text-muted-foreground text-base">

@@ -19,12 +19,12 @@ const HeroSection = () => (
 
     <div className="w-full max-w-7xl mx-auto px-4 relative z-10 text-center md:text-left py-20">
       <div className="max-w-4xl">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight animate-fade-in">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight animate-fade-in font-sans">
           Your Complete Travel <br />
           <span className="text-[#f39200]">Management Partner</span>
         </h1>
 
-        <p className="mt-8 text-lg md:text-2xl text-white/80 max-w-2xl leading-relaxed">
+        <p className="mt-8 text-lg md:text-2xl text-white/80 max-w-2xl leading-relaxed font-sans">
           From corporate travel and visa assistance to MICE events, transportation, and hotel bookings — we navigate the world for you.
         </p>
 
