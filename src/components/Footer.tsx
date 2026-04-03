@@ -1,13 +1,16 @@
 import { MapPin, Mail, Phone } from "lucide-react";
+import solivareLogo from "@/assets/solivare-logo.jpeg"
 
 const Footer = () => (
   <footer className="bg-primary py-16">
     <div className="container">
       <div className="grid md:grid-cols-3 gap-10 mb-12">
         <div>
-          <h3 className="text-primary-foreground font-display text-xl font-bold mb-4">
-            Solivare<span className="text-gold">.</span>
-          </h3>
+           <img
+            src={solivareLogo}
+            alt="Solivare Trips Logo"
+            className="h-12 md:h-16 w-auto object-contain rounded-md"
+          />
           <p className="text-primary-foreground/60 text-sm leading-relaxed">
             Your complete travel management partner, delivering exceptional service from Mozambique to the world.
           </p>
@@ -22,7 +25,7 @@ const Footer = () => (
             </div>
             <div className="flex items-start gap-2 text-primary-foreground/60 text-sm">
               <MapPin size={14} className="text-gold mt-0.5 flex-shrink-0" />
-              <span>Mumbai, India</span>
+              <span> India</span>
             </div>
           </div>
         </div>

@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import solivareLogo from "@/assets/solivare-logo.jpeg";
+
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -10,63 +12,95 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = navLinks.map(link => link.href.replace('#', ''));
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 100 && rect.bottom >= 100) {
+            setActiveSection(section);
+          }
+        }
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md border-b border-navy-light/20">
-      <div className="container flex items-center justify-between h-16 md:h-20">
-        <a href="#home" className="text-primary-foreground font-display text-xl md:text-2xl font-bold tracking-tight">
-          Solivare<span className="text-gold">.</span>
+
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0f3d52]/95 backdrop-blur-md border-b border-white/10">
+      <div className="container flex items-center justify-between h-20 md:h-24">
+        <a href="#home" className="flex items-center">
+          <img
+            src={solivareLogo}
+            alt="Solivare Trips Logo"
+            className="h-12 md:h-16 w-auto object-contain rounded-md"
+          />
         </a>
 
-        {/* Desktop */}
+
         <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-primary-foreground/80 hover:text-gold text-sm font-medium transition-colors duration-200"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const sectionId = link.href.replace('#', '');
+            const isActive = activeSection === sectionId;
+
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`text-sm font-semibold tracking-wide uppercase transition-all duration-300
+                  ${isActive
+                    ? "text-[#f39200] border-b-2 border-[#f39200]"
+                    : "text-white/80 hover:text-[#f39200]"
+                  }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
           <a href="#contact">
-            <Button className="bg-gold text-accent-foreground hover:bg-gold-dark font-semibold px-6">
-              Get a Quote
+            <Button className="bg-[#f39200] hover:bg-[#d88200] text-white rounded-full px-6">
+              Book Now
             </Button>
           </a>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          className="lg:hidden text-primary-foreground"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
+      
+        <button className="lg:hidden text-white" onClick={() => setOpen(!open)}>
+          {open ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
 
-      {/* Mobile menu */}
+    
       {open && (
-        <div className="lg:hidden bg-primary border-t border-navy-light/20 pb-6">
-          <div className="container flex flex-col gap-4 pt-4">
-            {navLinks.map((link) => (
+        <div className="lg:hidden bg-[#0f3d52] border-t border-white/10 pb-8">
+          <div className="container flex flex-col gap-4 pt-6">
+          {navLinks.map((link) => {
+            const sectionId = link.href.replace('#', '');
+            const isActive = activeSection === sectionId;
+
+            return (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setOpen(false)}
-                className="text-primary-foreground/80 hover:text-gold text-sm font-medium py-2"
+                className={`text-sm font-semibold tracking-wide uppercase transition-all duration-300
+                  ${isActive
+                    ? "text-[#f39200] border-b-1 border-[#f39200]"
+                    : "text-white/80 hover:text-[#f39200]"
+                  }`}
               >
                 {link.label}
               </a>
-            ))}
-            <a href="#contact" onClick={() => setOpen(false)}>
-              <Button className="bg-gold text-accent-foreground hover:bg-gold-dark font-semibold w-full">
-                Get a Quote
-              </Button>
-            </a>
+            );
+          })}
           </div>
         </div>
       )}

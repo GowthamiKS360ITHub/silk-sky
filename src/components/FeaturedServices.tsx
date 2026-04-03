@@ -1,75 +1,70 @@
-import { Check, Users, Gift, Presentation, LayoutGrid } from "lucide-react";
+import { Check, Users, Gift, Presentation, LayoutGrid, ShieldCheck, Globe, Zap } from "lucide-react";
 import corporateImg from "@/assets/corporate-travel.jpg";
 
 const ctmFeatures = [
-  "Travel desk setup",
-  "Cost control & reporting",
-  "Dedicated account manager",
-  "SLA-based services",
-  "24/7 emergency support",
+  "Dedicated Travel Desk with 24/7 backup facility",
+  "Senior Key Account Manager for personalized service",
+  "MIS Tracking & real-time reporting for budget control",
+  "Travel Policy formulation and implementation support",
+  "Strict Service Level Agreements (SLA) for quality assurance",
+  "Productive linked incentives and negotiated airfares",
+  "Weekly industry updates and travel intelligence",
+  "Emergency support and rapid response protocols"
 ];
 
 const miceCards = [
-  { icon: Users, title: "Meetings", desc: "Professional meeting coordination and venue sourcing" },
-  { icon: Gift, title: "Incentives", desc: "Reward programs and incentive travel planning" },
-  { icon: Presentation, title: "Conferences", desc: "End-to-end conference management and logistics" },
-  { icon: LayoutGrid, title: "Exhibitions", desc: "Exhibition planning, booth setup, and attendee management" },
+  { icon: Users, title: "Meetings", desc: "Elite venue sourcing and professional coordination for boardroom success." },
+  { icon: Gift, title: "Incentives", desc: "Curated reward programs and luxury incentive travel that inspires teams." },
+  { icon: Presentation, title: "Conferences", desc: "Global logistics management for high-impact international summits." },
+  { icon: LayoutGrid, title: "Exhibitions", desc: "Strategic booth planning and attendee management for global expos." },
 ];
 
 const FeaturedServices = () => (
-  <section className="py-20 md:py-28 bg-background">
-    <div className="container">
-      {/* Corporate Travel Management */}
-      <div className="grid lg:grid-cols-2 gap-12 items-center mb-24">
-        <div>
-          <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Featured</p>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
-            Corporate Travel Management
-          </h2>
-          <p className="text-muted-foreground mb-8 leading-relaxed">
-            We provide end-to-end corporate travel solutions, ensuring your business trips are efficient, cost-effective, and hassle-free.
-          </p>
-          <ul className="space-y-4">
-            {ctmFeatures.map((f) => (
-              <li key={f} className="flex items-center gap-3 text-foreground">
-                <div className="w-6 h-6 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
-                  <Check className="text-gold" size={14} />
-                </div>
-                <span className="text-sm">{f}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="rounded-xl overflow-hidden shadow-2xl">
-          <img
-            src={corporateImg}
-            alt="Corporate travel management"
-            className="w-full h-full object-cover"
-            loading="lazy"
-            width={800}
-            height={600}
-          />
-        </div>
-      </div>
-
-      {/* MICE */}
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">MICE</p>
-        <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-          Meetings, Incentives, Conferences & Exhibitions
-        </h2>
-      </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {miceCards.map((card) => (
-          <div
-            key={card.title}
-            className="group bg-primary rounded-lg p-7 text-center hover:bg-navy-light transition-colors duration-300"
-          >
-            <card.icon className="text-gold mx-auto mb-4" size={32} />
-            <h3 className="text-lg font-display font-semibold text-primary-foreground mb-2">{card.title}</h3>
-            <p className="text-primary-foreground/70 text-sm leading-relaxed">{card.desc}</p>
+  <section id="featured" className="py-24 md:py-32 bg-white overflow-hidden">
+    <div className="container mx-auto px-6">
+      
+      {/* 1. Corporate Travel Management - Side-by-Side Hero Layout */}
+      <div className="flex flex-col lg:flex-row items-center gap-16 mb-32">
+        
+        {/* Image Column with Decorative Frame */}
+        <div className="lg:w-1/2 relative">
+          <div className="relative rounded-[2rem] overflow-hidden shadow-2xl z-10">
+            <img
+              src={corporateImg}
+              alt="Corporate travel management"
+              className="w-full aspect-[4/3] object-cover transition-transform duration-700 hover:scale-105"
+            />
+          
           </div>
-        ))}
+          {/* Background Navy Shape (Logo Color) */}
+          <div className="absolute -top-10 -left-10 w-64 h-64 bg-[#0f3d52]/5 rounded-full -z-10" />
+        </div>
+
+        {/* Content Column */}
+        <div className="lg:w-1/2 space-y-8">
+          <div>
+            
+            <h2 className="text-4xl md:text-5xl font-bold text-[#0f3d52] leading-tight">
+              Corporate Travel <br />
+              <span className="text-slate-400 font-light italic">Refined for Business.</span>
+            </h2>
+          </div>
+
+          <p className="text-slate-500 text-lg leading-relaxed">
+            We architect end-to-end corporate ecosystems. From simple bookings to complex global strategies, our team ensures every journey is cost-effective, policy-compliant, and seamless.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-y-4 gap-x-8">
+            {ctmFeatures.map((f, i) => (
+              <div key={i} className="flex items-start gap-3 group">
+                <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full border border-[#f39200] flex items-center justify-center group-hover:bg-[#f39200] transition-all">
+                  <Check className="text-[#f39200] group-hover:text-white" size={12} />
+                </div>
+                <span className="text-sm text-[#0f3d52] font-medium leading-tight">{f}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>

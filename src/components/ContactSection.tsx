@@ -27,7 +27,7 @@ const ContactSection = () => (
             </div>
             <div>
               <h4 className="font-semibold text-foreground mb-1">India Branch</h4>
-              <p className="text-muted-foreground text-sm">Mumbai, India</p>
+              <p className="text-muted-foreground text-sm">India</p>
             </div>
           </div>
           <div className="flex items-start gap-4">

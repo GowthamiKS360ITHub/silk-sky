@@ -1,5 +1,6 @@
 import { Eye, Award, Monitor } from "lucide-react";
 
+
 const cards = [
   {
     icon: Eye,
@@ -19,31 +20,60 @@ const cards = [
 ];
 
 const AboutSection = () => (
-  <section id="about" className="py-20 md:py-28 bg-background">
-    <div className="container">
-      <div className="text-center max-w-2xl mx-auto mb-16">
-        <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">About Us</p>
-        <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-          Leading Travel Management from Maputo to the World
-        </h2>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          Solivare Trips is a leading travel management agency based in Maputo, Mozambique with global reach, dedicated to simplifying every aspect of your travel.
-        </p>
+
+  <section  id="about" className="py-20 md:py-28 bg-gradient-to-b from-background to-muted/30">
+    <div className="container grid lg:grid-cols-2 gap-16 items-center">
+
+      <div className="relative group">
+        <img
+          src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"
+          alt="Travel"
+          className="rounded-2xl shadow-xl object-cover w-full h-[400px] group-hover:scale-105 transition duration-500"
+        />
+
+        
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8">
-        {cards.map((card) => (
-          <div
-            key={card.title}
-            className="group bg-card border border-border rounded-lg p-8 text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-          >
-            <div className="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-gold/20 transition-colors">
-              <card.icon className="text-gold" size={26} />
+      <div>
+        <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">
+          About Us
+        </p>
+
+        <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-tight">
+          Leading Travel Management
+          <span className="block text-gold mt-2">
+            From Maputo to the World
+          </span>
+        </h2>
+
+        <p className="mt-8 text-gray-700 text-lg leading-relaxed font-medium">
+          Solivare Trips is a leading travel management agency based in Maputo,
+          Mozambique with global reach, dedicated to simplifying every aspect of
+          your travel experience.
+        </p>
+
+        <div className="mt-10 space-y-6">
+          {cards.map((card) => (
+            <div
+              key={card.title}
+              className="flex items-start gap-4 group"
+            >
+              <div className="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center group-hover:bg-gold transition">
+                <card.icon className="text-gold group-hover:text-white" size={22} />
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold text-foreground">
+                  {card.title}
+                </h3>
+                <p className="text-muted-foreground text-base">
+                  {card.desc}
+                </p>
+              </div>
             </div>
-            <h3 className="text-xl font-display font-semibold text-foreground mb-3">{card.title}</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">{card.desc}</p>
-          </div>
-        ))}
+          ))}
+        </div>
+
       </div>
     </div>
   </section>
