@@ -54,7 +54,7 @@ const HowItWorks = () => (
         {steps.map((s) => (
           <div
             key={s.step}
-            className="relative h-80 rounded-2xl overflow-hidden group font-sans"
+            className="relative h-80 rounded-2xl overflow-hidden group font-sans "
           >
             <img
               src={s.img}
@@ -62,15 +62,15 @@ const HowItWorks = () => (
               className="w-full h-full object-cover group-hover:scale-110 transition duration-500 font-sans"
             />
 
- 
+
             <div className="absolute inset-0 bg-black/60 flex flex-col justify-end p-6 font-sans">
 
-          
-              <span className="text-white/60 text-sm mb-1  text-xl">
+
+              <span className="text-white/60 text-sm mb-1 ">
                 Step {s.step}
               </span>
 
-             
+
               <h3 className="text-white text-lg font-semibold font-sans">
                 {s.title}
               </h3>

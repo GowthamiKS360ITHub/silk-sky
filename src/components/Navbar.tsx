@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import solivareLogo from "@/assets/solivare-logo.jpeg";
+import solivareLogo from "@/assets/solivare-logo.jpg";
 
 
 const navLinks = [
@@ -73,34 +73,34 @@ const Navbar = () => {
           </a>
         </div>
 
-      
+
         <button className="lg:hidden text-white" onClick={() => setOpen(!open)}>
           {open ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
 
-    
+
       {open && (
         <div className="lg:hidden bg-[#0f3d52] border-t border-white/10 pb-8">
           <div className="container flex flex-col gap-4 pt-6">
-          {navLinks.map((link) => {
-            const sectionId = link.href.replace('#', '');
-            const isActive = activeSection === sectionId;
+            {navLinks.map((link) => {
+              const sectionId = link.href.replace('#', '');
+              const isActive = activeSection === sectionId;
 
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-semibold tracking-wide uppercase transition-all duration-300
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`text-sm font-semibold tracking-wide uppercase transition-all duration-300
                   ${isActive
-                    ? "text-[#f39200] border-b-1 border-[#f39200]"
-                    : "text-white/80 hover:text-[#f39200]"
-                  }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
+                      ? "text-[#f39200] border-b-1 border-[#f39200]"
+                      : "text-white/80 hover:text-[#f39200]"
+                    }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
         </div>
       )}

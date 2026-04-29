@@ -13,7 +13,7 @@ const ServicesSection = () => (
   <section id= "services" className="py-20 md:py-28 bg-background overflow-hidden">
     <div className="container">
       <div className="text-center max-w-2xl mx-auto mb-12">
-        <p className="text-gold font-semibold text-xl uppercase tracking-widest mb-3 font-sans">Our Services</p>
+        <p className="text-[#f39200] uppercase text-xl font-sans font-semibold tracking-wider mb-2">Our Services</p>
         <h2 className="text-3xl md:text-4xl font-bold text-foreground font-sans">Explore Our Services</h2>
       </div>
 

@@ -18,7 +18,7 @@ const FeaturedServices = () => (
 
       <div className="grid lg:grid-cols-2 gap-16 items-center">
 
-        {/* IMAGE */}
+   
         <div className="rounded-2xl overflow-hidden">
           <img
             src={corporateImg}
@@ -27,7 +27,6 @@ const FeaturedServices = () => (
           />
         </div>
 
-        {/* CONTENT */}
         <div className="space-y-6">
 
           <p className="text-[#f39200] text-xl font-semibold uppercase tracking-wide">

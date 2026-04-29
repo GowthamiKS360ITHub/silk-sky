@@ -31,7 +31,7 @@ const HeroSection = () => (
 
         <div className="mt-16 flex items-center gap-3 text-white/60 text-sm tracking-widest uppercase">
           <Globe size={18} className="text-[#f39200]" />
-          <span>Mozambique <span className="mx-2">|</span> India <span className="mx-2">|</span> Global</span>
+          <span>India<span className="mx-2">|</span>Mozambique<span className="mx-2">|</span> Global</span>
         </div>
       </div>
     </div>

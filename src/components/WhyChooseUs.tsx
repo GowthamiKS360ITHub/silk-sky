@@ -20,11 +20,11 @@ const WhyChooseUs = () => (
     <div className="container relative z-10">
      
       <div className="text-center max-w-3xl mx-auto mb-20">
-        <p className="text-gold font-semibold text-xl uppercase tracking-widest mb-3">
+        <p className="text-[#f39200] uppercase text-xl font-sans font-semibold tracking-wider mb-2">
           Why Choose Us
         </p>
 
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground font-sans">
+        <h2 className="text-4xl md:text-5xl font-bold text-[#0f3d52] font-sans">
           The <span className="text-gold font-sans">Solivare Advantage</span>
         </h2>
 
