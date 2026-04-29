@@ -20,7 +20,7 @@ const Footer = () => (
             Your complete travel management partner, delivering exceptional service from Mozambique to the world.
           </p>
           <h4 className="text-primary-foreground font-semibold text-base  tracking-wider mb-4 font-sans mt-8">Global Distribution Partners</h4>
-          <div className="flex items-center gap-6 mt-4 mb-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4 mb-4">
 
             <div className="h-16 w-32 flex items-center justify-center bg-white rounded-md">
               <img
