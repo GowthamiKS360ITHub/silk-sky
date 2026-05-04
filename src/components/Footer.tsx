@@ -81,7 +81,7 @@ const Footer = () => (
                 <Mail size={16} />
                 <span className="font-medium text-white/80">Email</span>
               </div>
-              <span className="text-sm">sales.mpm@solivaretrips.com</span>
+              <span className="text-sm">Operations@solivaretrips.com</span>
             </div>
             
             <div className="flex flex-col items-center md:items-start gap-2 text-white/60 text-base font-sans">
