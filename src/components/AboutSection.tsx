@@ -1,6 +1,5 @@
 import { Eye, Award, Monitor } from "lucide-react";
 
-
 const cards = [
   {
     icon: Eye,
@@ -19,64 +18,86 @@ const cards = [
   },
 ];
 
-const AboutSection = () => (
+const AboutSection = () => {
+  return (
+    <section
+      id="about"
+      className="bg-[#f8fbff] py-24"
+    >
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          {/* Left Side */}
+          <div>
+            {/* Label */}
+            <span className="text-[#00C2CB] font-semibold uppercase tracking-[0.1em] text-xl ">
+              About Us
+            </span>
 
-  <section  id="about" className="py-20 md:py-28 bg-gradient-to-b from-background to-muted/30">
-    <div className="container grid lg:grid-cols-2 gap-16 items-center">
+            {/* Heading */}
+            <h2 className="mt-5 text-4xl md:text-5xl font-bold leading-tight text-[#061626]">
+              Leading Travel
+              <br />
+              Management From
+              <br />
+              <span className="text-[#0038A8]">
+                Maputo To The World
+              </span>
+            </h2>
 
-      <div className="relative group">
-        <img
-          src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"
-          alt="Travel"
-          className="rounded-2xl shadow-xl object-cover w-full h-[400px] group-hover:scale-105 transition duration-500"
-        />
+            {/* Description */}
+            <p className="mt-8 text-lg leading-relaxed text-slate-600 max-w-xl">
+              Silksky Trips is a leading travel management agency based in
+              Maputo, Mozambique with global reach, dedicated to simplifying
+              every aspect of your travel experience.
+            </p>
+
+            {/* Minimal Line */}
+            <div className="mt-10 h-[2px] w-24 bg-gradient-to-r from-[#0038A8] to-[#00C2CB]" />
+          </div>
+
+          {/* Right Side Image */}
+          <div className="relative">
+            <div className="overflow-hidden rounded-[2rem] shadow-xl">
+              <img
+                src="https://www.shutterstock.com/image-photo/global-business-team-600w-220558933.jpg"
+                alt="Travel"
+                className="w-full h-[500px] object-cover"
+              />
+            </div>
         
-      </div>
+          </div>
+        </div>
 
-      <div>
-        <p className="text-[#f39200] uppercase text-xl font-semibold tracking-wider mb-2">
-          
-          About Us
-        </p>
-
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-tight">
-          Leading Travel Management
-          <span className="block text-gold mt-2">
-            From Maputo to the World
-          </span>
-        </h2>
-
-        <p className="mt-8 text-gray-700 text-lg leading-relaxed font-medium">
-          Solivare Trips is a leading travel management agency based in Maputo,
-          Mozambique with global reach, dedicated to simplifying every aspect of
-          your travel experience.
-        </p>
-
-        <div className="mt-10 space-y-6">
+        {/* Feature Cards */}
+        <div className="mt-24 grid md:grid-cols-3 gap-8">
           {cards.map((card) => (
             <div
               key={card.title}
-              className="flex items-start gap-4 group"
+              className="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-lg transition-all duration-300"
             >
-              <div className="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center group-hover:bg-gold transition">
-                <card.icon className="text-gold group-hover:text-white" size={22} />
+              {/* Icon */}
+              <div className="w-14 h-14 rounded-2xl bg-[#00C2CB]/10 flex items-center justify-center">
+                <card.icon
+                  size={26}
+                  className="text-[#00C2CB]"
+                />
               </div>
 
-              <div>
-                <h3 className="text-lg font-semibold text-foreground ">
-                  {card.title}
-                </h3>
-                <p className="text-muted-foreground text-base">
-                  {card.desc}
-                </p>
-              </div>
+              {/* Title */}
+              <h3 className="mt-6 text-2xl font-semibold text-[#061626]">
+                {card.title}
+              </h3>
+
+              {/* Description */}
+              <p className="mt-4 leading-relaxed text-slate-600">
+                {card.desc}
+              </p>
             </div>
           ))}
         </div>
-
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default AboutSection;

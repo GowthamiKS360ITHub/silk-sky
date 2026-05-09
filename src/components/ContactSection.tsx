@@ -1,54 +1,84 @@
-import { MapPin, Phone, Mail } from "lucide-react";
+import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const ContactSection = () => {
-
-  const inputStyle = "w-full px-4 py-3 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold/20 focus:border-gold transition-all text-sm";
+  const inputStyle =
+    "w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-700 outline-none transition-all duration-300 focus:border-[#00C2CB] focus:ring-4 focus:ring-[#00C2CB]/10";
 
   return (
-    <section id="contact" className="py-24 bg-white text-slate-900">
-      <div className="container max-w-5xl mx-auto px-6">
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-[#f8fbff] py-20 md:py-28"
+    >
+      {/* Background Glow */}
+      <div className="absolute top-0 left-0 w-72 h-72 bg-cyan-400/10 blur-3xl rounded-full" />
+      <div className="absolute bottom-0 right-0 w-72 h-72 bg-blue-500/10 blur-3xl rounded-full" />
 
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Heading */}
+        <div className="max-w-3xl mx-auto text-center">
+          <span className="text-[#00C2CB] uppercase tracking-[0.1em] text-xl font-semibold">
+            Contact Us
+          </span>
 
-        <div className="text-center mb-16">
-          <h2 className="text-[#f39200] uppercase text-xl font-sans font-semibold tracking-wider mb-2 ">
-            Contact
+          <h2 className="mt-5 text-4xl md:text-5xl font-bold text-[#061626] leading-tight">
+            Send Us A
+            <span className="text-[#0038A8]"> Message</span>
           </h2>
-          <h3 className="text-3xl md:text-4xl font-semibold font-sans">
-            Get in Touch with us
-          </h3>
-          <div className="w-12 h-[1px] bg-gold mx-auto mt-6"></div>
+
+          <p className="mt-6 text-slate-600 text-lg leading-relaxed">
+            Have questions about travel, bookings, visas, or corporate
+            services? Our team is ready to assist you.
+          </p>
         </div>
 
+        {/* Contact Form */}
+        <div className="mt-16 max-w-xl mx-auto">
+          <div className="rounded-[2.5rem] bg-white border border-slate-100 shadow-2xl p-8 md:p-12">
+            <form
+              className="space-y-5"
+              onSubmit={(e) => e.preventDefault()}
+            >
+              {/* Name + Email */}
+              <div className="grid sm:grid-cols-2 gap-5">
+                <input
+                  type="text"
+                  placeholder="Full Name"
+                  className={inputStyle}
+                />
 
-
-        <div className="flex justify-center">
-          <div className="bg-slate-50/50 border border-slate-100 rounded-2xl p-8 md:p-10 font-sans text-center w-full max-w-xl bg-blue-50">
-            <h3 className="text-xl font-semibold mb-6 font-sans">
-              Send us a message
-            </h3>
-
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid sm:grid-cols-2 gap-4 font-sans">
-                <input type="text" placeholder="Full Name" className={inputStyle} />
-                <input type="email" placeholder="Email Address" className={inputStyle} />
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  className={inputStyle}
+                />
               </div>
 
-              <input type="text" placeholder="Subject" className={inputStyle} />
+              {/* Subject */}
+              <input
+                type="text"
+                placeholder="Subject"
+                className={inputStyle}
+              />
 
+              {/* Message */}
               <textarea
-                rows={4}
+                rows={6}
                 placeholder="Your Message"
                 className={`${inputStyle} resize-none`}
               />
 
-              <Button className="w-full bg-gold hover:bg-gold/90 text-white py-6 rounded-lg font-semibold transition-all font-sans">
-                Send Message
+              {/* Button */}
+              <Button className="group w-full rounded-2xl bg-gradient-to-r from-[#0038A8] to-[#00C2CB] py-7 text-base font-semibold text-white shadow-lg hover:shadow-cyan-500/30 transition-all duration-300">
+                <span>Send Message</span>
+
+                <Send
+                  size={18}
+                  className="ml-2 transition-transform duration-300 group-hover:translate-x-1"
+                />
               </Button>
             </form>
           </div>
-
-
         </div>
       </div>
     </section>

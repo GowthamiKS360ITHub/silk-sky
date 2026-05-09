@@ -1,69 +1,102 @@
-import { Layers, Globe, UserCheck, Zap, BadgeDollarSign } from "lucide-react";
+import {
+  Layers,
+  Globe,
+  UserCheck,
+  Zap,
+  BadgeDollarSign,
+} from "lucide-react";
 
 const reasons = [
-  { icon: Layers, title: "One-Stop Solution", desc: "All travel needs under one roof" },
-  { icon: Globe, title: "Global Network", desc: "Partners across 50+ countries" },
-  { icon: UserCheck, title: "Experienced Team", desc: "20+ Multilingual professionals" },
-  { icon: Zap, title: "Fast Response", desc: "Quick turnaround on all requests" },
-  { icon: BadgeDollarSign, title: "Best Pricing", desc: "Competitive rates guaranteed" },
+  {
+    icon: Layers,
+    title: "One-Stop Solution",
+    desc: "All travel needs under one roof",
+  },
+  {
+    icon: Globe,
+    title: "Global Network",
+    desc: "Partners across 50+ countries",
+  },
+  {
+    icon: UserCheck,
+    title: "Experienced Team",
+    desc: "20+ Multilingual professionals",
+  },
+  {
+    icon: Zap,
+    title: "Fast Response",
+    desc: "Quick turnaround on all requests",
+  },
+  {
+    icon: BadgeDollarSign,
+    title: "Best Pricing",
+    desc: "Competitive rates guaranteed",
+  },
 ];
 
-const WhyChooseUs = () => (
-  <section
-    id="why-us"
-    className="relative py-20 md:py-28 bg-gradient-to-b from-secondary via-background to-secondary/30 overflow-hidden"
-  >
+const WhyChooseUs = () => {
+  return (
+    <section
+      id="why-us"
+      className="bg-[#061626] py-20 md:py-28 overflow-hidden"
+    >
+      <div className="container mx-auto px-6">
+        {/* Heading */}
+        <div className="max-w-3xl mx-auto text-center">
+          <span className="text-[#00C2CB] uppercase tracking-[0.1em] text-xl font-semibold">
+            Why Choose Us
+          </span>
 
-    <div className="absolute top-[-80px] right-[-80px] w-72 h-72 bg-gold/20 rounded-full blur-3xl opacity-30"></div>
-    <div className="absolute bottom-[-80px] left-[-80px] w-72 h-72 bg-blue-500/20 rounded-full blur-3xl opacity-30"></div>
+          <h2 className="mt-5 text-4xl md:text-5xl font-bold text-white leading-tight">
+            The Silksky
+            <span className="text-[#00C2CB]"> Advantage</span>
+          </h2>
 
-    <div className="container relative z-10">
-     
-      <div className="text-center max-w-3xl mx-auto mb-20">
-        <p className="text-[#f39200] uppercase text-xl font-sans font-semibold tracking-wider mb-2">
-          Why Choose Us
-        </p>
+          <p className="mt-6 text-white/65 text-lg leading-relaxed">
+            We combine global expertise, advanced technology, and personalized
+            service to deliver seamless travel experiences worldwide.
+          </p>
+        </div>
 
-        <h2 className="text-4xl md:text-5xl font-bold text-[#0f3d52] font-sans">
-          The <span className="text-gold font-sans">Solivare Advantage</span>
-        </h2>
+        {/* Cards */}
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          {reasons.map((reason) => (
+            <div
+              key={reason.title}
+              className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-xl p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl"
+            >
+              {/* Top Glow */}
+              <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-[#0038A8] to-[#00C2CB] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
 
-        <p className="mt-5 text-muted-foreground text-base md:text-lg font-sans">
-          We combine global expertise, advanced technology, and personalized service
-          to deliver seamless travel experiences.
-        </p>
-      </div>
-
-  
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-        {reasons.map((r) => (
-          <div
-            key={r.title}
-            className="group relative p-[1px] rounded-xl bg-gradient-to-br from-gold/40 to-transparent hover:from-gold transition-all duration-500"
-          >
-            <div className="bg-card backdrop-blur-xl rounded-xl p-6 text-center h-full border border-white/10 shadow-md group-hover:shadow-2xl group-hover:-translate-y-2 transition-all duration-300">
-              
-          
-              <div className="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 group-hover:bg-gold/20 transition-all duration-300">
-                <r.icon className="text-gold" size={28} />
+              {/* Icon */}
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#00C2CB]/10 group-hover:bg-[#0038A8] transition-all duration-300">
+                <reason.icon
+                  size={30}
+                  className="text-[#00C2CB] group-hover:text-white"
+                />
               </div>
 
-              <h3 className="font-semibold text-foreground text-base mb-2 font-sans">
-                {r.title}
+              {/* Title */}
+              <h3 className="mt-6 text-xl font-semibold text-white group-hover:text-[#061626] transition-colors duration-300">
+                {reason.title}
               </h3>
 
-         
-              <div className="w-8 h-[2px] bg-gold mx-auto mb-3 opacity-70"></div>
+              {/* Divider */}
+              <div className="mx-auto mt-4 h-[2px] w-10 rounded-full bg-[#00C2CB]" />
 
-              <p className="text-muted-foreground text-base leading-relaxed">
-                {r.desc}
+              {/* Description */}
+              <p className="mt-4 text-sm leading-relaxed text-white/60 group-hover:text-slate-600 transition-colors duration-300">
+                {reason.desc}
               </p>
+
+              {/* Background Glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0038A8]/0 to-[#00C2CB]/0 group-hover:from-[#0038A8]/5 group-hover:to-[#00C2CB]/10 pointer-events-none transition-all duration-500" />
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default WhyChooseUs;

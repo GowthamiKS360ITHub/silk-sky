@@ -1,117 +1,213 @@
-import { MapPin, Mail, Phone } from "lucide-react";
+import {
+  MapPin,
+  Mail,
+  Phone,
+  ArrowUpRight,
+} from "lucide-react";
+
 import amadues from "@/assets/amadeus.jpg";
-import solivare_logo from "@/assets/solivare-logo.jpg";
+import silksky_logo from "@/assets/silksky_logo.jpeg";
 import travelport from "@/assets/travelport.jpg";
 import sabre from "@/assets/Sabre-featured.jpg";
 
+const Footer = () => {
+  return (
+    <footer className="relative overflow-hidden bg-[#061626] text-white pt-20 pb-8 mt-0">
+      {/* Background Glow */}
+      <div className="absolute top-0 left-0 w-80 h-80 bg-cyan-400/10 blur-3xl rounded-full" />
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-blue-500/10 blur-3xl rounded-full" />
 
+      <div className="container mx-auto px-6 relative z-10">
+        {/* TOP */}
+        <div className="grid lg:grid-cols-[1.3fr_1fr_1fr] gap-14 pb-14 border-b border-white/10">
+          {/* BRAND */}
+          <div>
+            <img
+              src={silksky_logo}
+              alt="Silksky Trips"
+              className="h-16 w-auto object-contain rounded-xl bg-white p-2"
+            />
 
-// Using placeholder logos since physical assets are not present
+            <p className="mt-6 text-white/65 leading-relaxed max-w-md">
+              Your complete travel management partner delivering
+              seamless journeys, corporate travel solutions,
+              visa assistance, and global travel experiences.
+            </p>
 
-const Footer = () => (
-  <footer className="bg-[#0f3d52]/95 backdrop-blur-md border-b border-white/10 pt-10 pb-3 text-white">
-    <div className="container mx-auto px-4">
-      <div className="grid md:grid-cols-3 gap-10 mb-12">
-        {/* Logo and Global Distribution Partners */}
-        <div className="flex flex-col items-center text-center md:items-start md:text-left">
-          <img
-            src={solivare_logo}
-            alt="Solivare Trips Logo"
-            className="h-12 md:h-16 w-auto object-contain rounded-md mb-4"
-          />
-          <p className="text-white/60 text-base leading-relaxed font-sans max-w-sm">
-            Your complete travel management partner, delivering exceptional service from Mozambique to the world.
+            {/* Partners */}
+            <div className="mt-10">
+              <h4 className="text-sm uppercase tracking-[0.25em] text-[#00C2CB] font-semibold mb-5">
+                Global Distribution Partners
+              </h4>
+
+              <div className="flex flex-wrap gap-4">
+                {[amadues, travelport, sabre].map((logo, i) => (
+                  <div
+                    key={i}
+                    className="h-16 w-32 rounded-2xl bg-white p-3 flex items-center justify-center shadow-lg hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <img
+                      src={logo}
+                      alt="Partner Logo"
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* OFFICES */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-8">
+              Offices
+            </h3>
+
+            <div className="space-y-8">
+              {/* Mozambique */}
+              <div className="flex gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#00C2CB]/10">
+                  <MapPin
+                    size={22}
+                    className="text-[#00C2CB]"
+                  />
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-lg">
+                    Mozambique
+                  </h4>
+
+                  <p className="mt-2 text-sm text-white/60 leading-relaxed">
+                    Av/Rua Ahemd Sekou Toure, Bairro Central,
+                    Nº 2671, Maputo, Mozambique
+                  </p>
+                </div>
+              </div>
+
+              {/* India */}
+              <div className="flex gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#00C2CB]/10">
+                  <MapPin
+                    size={22}
+                    className="text-[#00C2CB]"
+                  />
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-lg">
+                    India
+                  </h4>
+
+                  <p className="mt-2 text-sm text-white/60 leading-relaxed">
+                    SAVIRAM, 1ST CROSS, 228, 39th Main Rd,
+                    KAS Officers Colony, BTM Layout 2nd Stage,
+                    Bengaluru, Karnataka 560068
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CONTACT */}
+          <div>
+            <h3 className="text-2xl font-semibold mb-8">
+              Contact
+            </h3>
+
+            <div className="space-y-6">
+              {/* Email */}
+              <div className="flex gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#00C2CB]/10">
+                  <Mail
+                    size={22}
+                    className="text-[#00C2CB]"
+                  />
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-lg">
+                    Email
+                  </h4>
+
+                  <p className="mt-2 text-sm text-white/60">
+                    info@silksky.com
+                  </p>
+                </div>
+              </div>
+
+              {/* Phone */}
+              <div className="flex gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#00C2CB]/10">
+                  <Phone
+                    size={22}
+                    className="text-[#00C2CB]"
+                  />
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-lg">
+                    Phone
+                  </h4>
+
+                  <p className="mt-2 text-sm text-white/60">
+                    +258 87 784 7719
+                  </p>
+                </div>
+              </div>
+
+              {/* Hours */}
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 mt-8">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-white font-medium">
+                      Operation Hours
+                    </p>
+
+                    <p className="text-sm text-white/60 mt-1">
+                      Mon – Sat : 08:00 – 18:00
+                    </p>
+                  </div>
+
+                
+                </div>
+
+                <div className="mt-4 h-[1px] bg-white/10" />
+
+                <p className="text-[#00C2CB] text-sm mt-4">
+                  24/7 Emergency Support Available
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* BOTTOM */}
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-white/40 text-center md:text-left">
+            © {new Date().getFullYear()} Silksky Trips & Tours.
+            All rights reserved.
           </p>
-          <h4 className="text-white font-semibold text-base tracking-wider mb-4 font-sans mt-8 uppercase">Global Distribution Partners</h4>
-          <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-2 mb-4">
-            <div className="h-16 w-32 flex items-center justify-center bg-white rounded-md p-2">
-              <img
-                src={amadues}
-                alt="Amadeus Logo"
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
 
-            <div className="h-16 w-32 flex items-center justify-center bg-white rounded-md p-2">
-              <img
-                src={travelport}
-                alt="Travelport Logo"
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
+          <div className="flex items-center gap-6 text-sm text-white/40">
+            <a
+              href="#"
+              className="hover:text-[#00C2CB] transition"
+            >
+              Privacy Policy
+            </a>
 
-            <div className="h-16 w-32 flex items-center justify-center bg-white rounded-md p-2">
-              <img
-                src={sabre}
-                alt="Sabre Logo"
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
-          </div>
-        </div>
-
-        
-        <div className="flex flex-col items-center text-center md:items-start md:text-left">
-          <h4 className="text-white font-semibold text-base uppercase tracking-wider mb-4 font-sans border-b border-white/10 pb-2 w-full md:w-auto">Office Locations</h4>
-          <div className="space-y-6">
-            <div className="flex flex-col items-center md:items-start gap-2 text-white/60 text-base font-sans">
-              <div className="flex items-center gap-2 text-orange-400">
-                <MapPin size={16} />
-                <span className="font-medium text-white/80">Mozambique</span>
-              </div>
-              <span className="text-sm">Av/Rua Ahemd Sekou Toure, Bairro Central, Nº 2671, Maputo, Mozambique</span>
-            </div>
-
-            <div className="flex flex-col items-center md:items-start gap-2 text-white/60 text-base font-sans">
-              <div className="flex items-center gap-2 text-orange-400">
-                <MapPin size={16} />
-                <span className="font-medium text-white/80">India</span>
-              </div>
-              <span className="text-sm px-4 md:px-0">SAVIRAM, 1ST CROSS, 228, 39th Main Rd, KAS Officers Colony, BTM Layout 2nd Stage, Bengaluru, Karnataka 560068</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Contact Information */}
-        <div className="flex flex-col items-center text-center md:items-start md:text-left">
-          <h4 className="text-white font-semibold text-base uppercase tracking-wider mb-4 font-sans border-b border-white/10 pb-2 w-full md:w-auto">Contact Us</h4>
-          <div className="space-y-4">
-            <div className="flex flex-col items-center md:items-start gap-2 text-white/60 text-base font-sans">
-              <div className="flex items-center gap-2 text-orange-400">
-                <Mail size={16} />
-                <span className="font-medium text-white/80">Email</span>
-              </div>
-              <span className="text-sm">Operations@solivaretrips.com</span>
-            </div>
-            
-            <div className="flex flex-col items-center md:items-start gap-2 text-white/60 text-base font-sans">
-              <div className="flex items-center gap-2 text-orange-400">
-                <Phone size={16} />
-                <span className="font-medium text-white/80">Phone</span>
-              </div>
-              <span className="text-sm">+258 87 784 7719</span>
-            </div>
-
-            <div className="mt-4 pt-4 border-t border-white/5 w-full">
-              <p className="text-white/50 text-sm font-sans">
-                <span className="block font-medium text-white/70">Operation Hours:</span>
-                Mon–Sat: 08:00–18:00
-              </p>
-              <p className="text-orange-400 text-sm font-sans mt-1">
-                After hours: 24/7 support
-              </p>
-            </div>
+            <a
+              href="#"
+              className="hover:text-[#00C2CB] transition"
+            >
+              Terms & Conditions
+            </a>
           </div>
         </div>
       </div>
-
-      <div className="border-t border-white/10 pt-6 text-center">
-        <p className="text-white/40 text-sm">
-          © {new Date().getFullYear()} Solivare Trips & Tours. All rights reserved.
-        </p>
-      </div>
-    </div>
-  </footer>
-);
+    </footer>
+  );
+};
 
 export default Footer;
