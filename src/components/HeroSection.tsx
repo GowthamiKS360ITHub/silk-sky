@@ -1,124 +1,180 @@
-import {
-  Globe2,
-  Plane,
-  Compass,
-  Sparkles,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+
+const slides = [
+  {
+    title: "Corporate Travel Solutions",
+    desc: "Streamlined business travel management for modern enterprises.",
+    more: "Manage flights, hotels, approvals, and employee travel experiences through a centralized platform with dedicated 24/7 travel support and real-time assistance worldwide.",
+    image:
+      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2000&auto=format&fit=crop",
+  },
+  {
+    title: "Global Meetings & Events",
+    desc: "Deliver impactful conferences, summits, and executive events.",
+    more: "From venue sourcing to attendee coordination, we ensure seamless event execution backed by responsive 24/7 customer support for every stage of your journey.",
+    image:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2000&auto=format&fit=crop",
+  },
+
+  {
+    title: "Premium Executive Mobility",
+    desc: "Reliable international travel support for leadership teams.",
+    more: "Enjoy personalized itineraries, airport assistance, luxury stays, and premium 24/7 concierge support designed for executives and global business delegations.",
+    image:
+      "https://images.pexels.com/photos/8112158/pexels-photo-8112158.jpeg?cs=srgb&dl=pexels-pavel-danilyuk-8112158.jpg&fm=jpg",
+  },
+];
 
 const HeroSection = () => {
+  const [index, setIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
+  const timeoutRef = useRef<number | null>(null);
+
+  const next = () => {
+    setIndex((p) => {
+      if (p === slides.length - 1) {
+        setAnimate(false);
+
+        if (timeoutRef.current) {
+          window.clearTimeout(timeoutRef.current);
+        }
+
+        timeoutRef.current = window.setTimeout(() => {
+          setAnimate(true);
+        }, 60);
+
+        return 0;
+      }
+
+      return p + 1;
+    });
+  };
+
+  const prev = () => {
+    setIndex((p) => {
+      if (p === 0) {
+        setAnimate(false);
+
+        if (timeoutRef.current) {
+          window.clearTimeout(timeoutRef.current);
+        }
+
+        timeoutRef.current = window.setTimeout(() => {
+          setAnimate(true);
+        }, 60);
+
+        return slides.length - 2;
+      }
+
+      return p - 1;
+    });
+  };
+
+  const intervalRef = useRef<number | null>(null);
+
+  const startAutoSlide = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+
+    intervalRef.current = window.setInterval(() => {
+      next();
+    }, 4000);
+  };
+
+  useEffect(() => {
+    startAutoSlide();
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  });
+
   return (
-    <section
-      id="home"
-      className="relative min-h-screen overflow-hidden bg-[#061626]"
-    >
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,#00C2CB25,transparent_35%),radial-gradient(circle_at_bottom_right,#0038A840,transparent_40%),linear-gradient(to_bottom_right,#061626,#0B2447,#0038A8)]" />
+    <section id="home" className="relative w-full h-screen overflow-hidden ">
+      {/* SLIDER TRACK */}
+      <div
+        className={`flex w-full h-full ${
+          animate ? "transition-transform duration-1000 ease-in-out" : ""
+        }`}
+        style={{
+          transform: `translateX(-${index * 100}%)`,
+        }}
+      >
+        {slides.map((slide, i) => (
+          <div key={i} className="w-full h-full flex-shrink-0 relative">
+            {/* IMAGE */}
+            <img
+              src={slide.image}
+              alt={slide.title}
+              className="w-full h-full object-cover"
+            />
 
-        {/* Glow Effects */}
-        <div className="absolute top-[-120px] right-[-100px] h-[250px] md:h-[400px] w-[250px] md:w-[400px] rounded-full bg-cyan-400/20 blur-3xl animate-pulse" />
-        <div className="absolute bottom-[-120px] left-[-100px] h-[220px] md:h-[350px] w-[220px] md:w-[350px] rounded-full bg-blue-500/20 blur-3xl animate-pulse" />
+            {/* OVERLAY */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#020817]/60 via-[#020817]/60 to-transparent" />
 
-        {/* Grid */}
-        <div className="absolute inset-0 opacity-[0.05] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:50px_50px]" />
-      </div>
-
-      {/* Floating Element */}
-      <div className="absolute bottom-24 right-6 md:right-[15%] animate-pulse z-10">
-        <div className="bg-white/10 backdrop-blur-lg border border-white/10 p-3 md:p-4 rounded-2xl shadow-2xl">
-          <Compass className="text-[#00C2CB]" size={24} />  
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="container mx-auto px-5 md:px-6 relative z-20 flex items-center min-h-screen pt-24 md:pt-28 pb-16">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
-          
-          {/* Left Content */}
-          <div className="text-center lg:text-left">
-            
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 backdrop-blur-xl px-4 py-2 md:px-5 md:py-3 rounded-full text-white/90 text-xs md:text-sm tracking-wide shadow-xl mb-6 md:mb-8">
-              <Sparkles size={14} className="text-[#00C2CB]" />
-              Premium Travel Experiences Worldwide
-            </div>
-
-            {/* Heading */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight md:leading-[1.05] text-white">
-              Discover
-              <br />
-              <span className="text-[#00C2CB]">Luxury Travel</span>
-              <br />
-              Without Limits
-            </h1>
-
-            {/* Description */}
-            <p className="mt-6 md:mt-8 text-base md:text-lg lg:text-xl text-white/70 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Corporate travel, visas, luxury stays, transportation, and MICE
-              events — designed with precision for modern global travelers.
-            </p>
-
-            {/* Locations */}
-            <div className="mt-10 md:mt-16 flex items-center justify-center lg:justify-start gap-2 text-white/60 text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.15em] md:tracking-[0.3em] flex-wrap">
-              <Globe2 size={16} className="text-[#00C2CB]" />
-              <span>
-                India
-                <span className="mx-2 md:mx-3">•</span>
-                Mozambique
-                <span className="mx-2 md:mx-3">•</span>
-                Worldwide
-              </span>
-            </div>
-          </div>
-
-          {/* Right Visual */}
-          <div className="relative flex justify-center items-center mt-10 lg:mt-0">
-            <div className="relative h-[280px] w-[280px] sm:h-[350px] sm:w-[350px] md:h-[450px] md:w-[450px] lg:h-[500px] lg:w-[500px]">
-              
-              {/* Glow */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-400/20 to-blue-500/20 blur-3xl animate-pulse" />
-
-              {/* Main Glass Circle */}
-              <div className="absolute inset-0 rounded-full border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl" />
-
-              {/* Rings */}
-              <div className="absolute inset-6 md:inset-10 rounded-full border border-white/10" />
-              <div className="absolute inset-12 md:inset-20 rounded-full border border-white/10" />
-
-              {/* Center Content */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 md:px-10">
-                
-                <div className="bg-gradient-to-br from-[#00C2CB] to-[#0038A8] p-4 md:p-6 rounded-3xl shadow-2xl">
-                  <Plane size={36} className="text-white md:w-[50px] md:h-[50px]" />
-                </div>
-
-                <h3 className="mt-5 md:mt-8 text-2xl md:text-3xl font-bold text-white">
-                  Silksky Trips
-                </h3>
-
-                <p className="mt-3 md:mt-4 text-sm md:text-base text-white/60 leading-relaxed">
-                  Elevating travel experiences through innovation, comfort, and
-                  global expertise.
+            {/* CONTENT */}
+            <div className="absolute inset-0 flex items-center justify-start">
+              <div className="w-full max-w-2xl px-6 lg:px-16 text-white">
+                <p className="inline-flex items-center px-3 py-1 rounded-full border border-[#00CEA6] bg-[#00CEA6]/5 backdrop-blur-sm text-sm md:text-base tracking-[0.20em] text-[#00CEA6] uppercase mb-5 font-['Poppins'] shadow-md">
+                  SilkSky Business Tours
                 </p>
-              </div>
 
-              {/* Floating Stats */}
-              <div className="absolute top-4 md:top-10 right-0 bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-3 md:px-6 md:py-4 shadow-2xl">
-                <p className="text-lg md:text-2xl font-bold text-white">50+</p>
-                <p className="text-white/60 text-xs md:text-sm">
-                  Destinations
+                <h1 className="text-4xl md:text-4xl font-bold leading-tight font-['Poppins']">
+                  {slide.title}
+                </h1>
+
+                <p className="mt-6 text-lg text-slate-300 leading-relaxed font-['Poppins']">
+                  {slide.desc}
                 </p>
-              </div>
 
-              <div className="absolute bottom-4 md:bottom-10 left-0 bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-3 md:px-6 md:py-4 shadow-2xl">
-                <p className="text-lg md:text-2xl font-bold text-white">24/7</p>
-                <p className="text-white/60 text-xs md:text-sm">
-                  Travel Support
+                <p className="mt-4 text-sm md:text-base text-slate-300/90 leading-relaxed max-w-xl font-['Poppins']">
+                  {slide.more.split("24/7").map((part, index, arr) => (
+                    <span key={index}>
+                      {part}
+                      {index !== arr.length - 1 && (
+                        <span className="text-[#00CEA6] font-semibold">
+                          24/7
+                        </span>
+                      )}
+                    </span>
+                  ))}
                 </p>
               </div>
             </div>
           </div>
-        </div>
+        ))}
+      </div>
+
+      {/* NAVIGATION */}
+      <button
+        onClick={prev}
+        className="absolute left-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-[#00CEA6] transition-all duration-300"
+      >
+        <ChevronLeft size={22} />
+      </button>
+
+      <button
+        onClick={next}
+        className="absolute right-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-[#00B592] transition-all duration-300"
+      >
+        <ChevronRight size={22} />
+      </button>
+
+      {/* DOTS */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
+        {slides.map((_, i) => (
+          <button key={i} onClick={() => setIndex(i)}>
+            <div
+              className={`h-1.5 rounded-full transition-all duration-400 ${
+                i === index ? "w-10 bg-[#00CEA6]" : "w-2 bg-white/20"
+              }`}
+            />
+          </button>
+        ))}
       </div>
     </section>
   );

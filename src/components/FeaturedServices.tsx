@@ -1,4 +1,4 @@
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 
 const ctmFeatures = [
   "Dedicated Travel Desk with 24/7 backup facility",
@@ -7,79 +7,98 @@ const ctmFeatures = [
   "Travel Policy formulation and implementation support",
   "Strict Service Level Agreements (SLA)",
   "Negotiated airfares & cost optimization",
-  "Weekly industry updates",
-  "Emergency support & rapid response",
 ];
 
 const FeaturedServices = () => {
   return (
-    <section
-      id="featured"
-      className="bg-[#f7fafc] py-20 md:py-28 overflow-hidden"
-    >
+    <section id="featured" className="bg-[#f8fbff] py-20 md:py-28">
       <div className="container mx-auto px-6">
-        {/* Main Wrapper */}
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
-          {/* LEFT SIDE */}
-          <div>
-            {/* Label */}
-            <span className="text-[#00C2CB] uppercase tracking-[0.1em] text-xl font-semibold">
-              Corporate Travel
-            </span>
+        {/* TOP */}
+        <div className="max-w-3xl">
+          <span className="inline-flex items-center px-3 py-1 rounded-full border border-[#00CEA6] bg-[#00CEA6]/10 backdrop-blur-sm text-sm md:text-base tracking-[0.20em] text-[#00CEA6] uppercase mb-5 font-['Poppins'] shadow-md">
+            Corporate Travels
+          </span>
 
-            {/* Heading */}
-            <h2 className="mt-5 text-4xl md:text-5xl font-bold leading-tight text-[#061626]">
-              Business Travel
-              <br />
-              Made Effortless
-            </h2>
+          <h2 className="mt-4 text-3xl md:text-4xl font-bold text-[#061626] leading-tight font-['Poppins']">
+            Smart Travel Solutions
+            <br />
+            For Modern Businesses
+          </h2>
 
-            {/* Description */}
-            <p className="mt-6 text-slate-600 text-lg leading-relaxed max-w-xl">
-              We deliver seamless corporate travel management with smart
-              planning, personalized support, and cost-efficient solutions for
-              modern businesses.
-            </p>
+          <p className="mt-5 text-slate-600 text-lg leading-relaxed font-['Poppins']">
+            Efficient corporate travel management with personalized support,
+            cost savings, and seamless travel experiences.
+          </p>
+        </div>
 
-            {/* Features */}
-            <div className="mt-10 space-y-4">
-              {ctmFeatures.map((feature, index) => (
-                <div
-                  key={index}
-                  className="flex items-start gap-4 rounded-2xl bg-white px-5 py-4 shadow-sm border border-slate-100 hover:shadow-md transition-all duration-300"
-                >
-                  {/* Icon */}
-                  <div className="flex-shrink-0 mt-0.5">
+        {/* MAIN CARD */}
+        <div className="mt-14 rounded-[2.5rem] overflow-hidden bg-white shadow-2xl border border-slate-100">
+          <div className="grid lg:grid-cols-2">
+            {/* LEFT CONTENT */}
+            <div className="p-8 md:p-14 flex flex-col justify-center">
+              <div className="grid sm:grid-cols-2 gap-5">
+                {ctmFeatures.map((feature, index) => (
+                  <div
+                    key={index}
+                    className="
+                      flex
+                      items-start
+                      gap-3
+                      rounded-2xl
+                      bg-[#f8fbff]
+                      p-5
+                      border
+                      border-slate-100
+                      hover:shadow-md
+                      transition-all
+                      duration-300
+                    "
+                  >
                     <CheckCircle2
-                      size={22}
-                      className="text-[#00C2CB]"
+                      size={20}
+                      className="text-[#00B592] mt-1 flex-shrink-0"
                     />
+
+                    <p className="text-slate-700 text-sm leading-relaxed font-['Poppins']">
+                      {feature}
+                    </p>
                   </div>
-
-                  {/* Text */}
-                  <p className="text-slate-700 leading-relaxed">
-                    {feature}
-                  </p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* RIGHT SIDE IMAGE */}
-          <div className="relative">
-            {/* Main Image */}
-            <div className="overflow-hidden rounded-[2.5rem] shadow-2xl">
+            {/* RIGHT IMAGE */}
+            <div className="relative ">
               <img
-                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1600&auto=format&fit=crop"
-                alt="Business Travel"
-                className="w-full h-[320px] sm:h-[600px] object-cover"
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1600&auto=format&fit=crop"
+                alt="Corporate Travel"
+                className="w-full h-[350px] lg:h-full object-cover"
               />
+
+              {/* Overlay Card */}
+              <div
+                className="
+                  absolute
+                  bottom-6
+                  left-6
+                  right-6
+                  rounded-3xl
+                  bg-white/90
+                  backdrop-blur-xl
+                  p-6
+                  shadow-xl
+                "
+              >
+                <h3 className="text-2xl font-bold text-[#061626] font-['Poppins']">
+                  Corporate Travel Excellence
+                </h3>
+
+                <p className="mt-3 text-slate-600 leading-relaxed font-['Poppins']">
+                  Reliable travel management solutions designed for businesses
+                  of every size.
+                </p>
+              </div>
             </div>
-
-
-
-            {/* Decorative Shape */}
-            <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-[#00C2CB]/10 blur-2xl" />
           </div>
         </div>
       </div>
