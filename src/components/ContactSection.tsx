@@ -1,77 +1,175 @@
-import { Send } from "lucide-react";
+import { Send, Mail, Phone, MapPin } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 
 const ContactSection = () => {
   const inputStyle =
-    "w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-700 outline-none transition-all duration-300 focus:border-[#00C2CB] focus:ring-4 focus:ring-[#00C2CB]/10";
+    "w-full border-b border-slate-300 bg-transparent px-1 py-4 text-sm text-slate-700 outline-none transition-all duration-300 focus:border-[#00B592] placeholder:text-slate-400";
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#f8fbff] py-20 md:py-28"
+      className="relative overflow-hidden py-20 md:py-28 bg-[#f4f9fc]"
     >
-      {/* Background Glow */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-cyan-400/10 blur-3xl rounded-full" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-blue-500/10 blur-3xl rounded-full" />
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=1800&auto=format&fit=crop"
+          alt="Travel"
+          className="w-full h-full object-cover opacity-10"
+        />
+      </div>
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Heading */}
-        <div className="max-w-3xl mx-auto text-center">
-          <span className="text-[#00C2CB] uppercase tracking-[0.1em] text-xl font-semibold">
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="inline-flex items-center px-3 py-1 rounded-full border border-[#00CEA6] bg-[#00CEA6]/10 backdrop-blur-sm text-sm md:text-base tracking-[0.20em] text-[#00CEA6] uppercase mb-5 font-['Poppins'] shadow-md">
             Contact Us
           </span>
 
-          <h2 className="mt-5 text-4xl md:text-5xl font-bold text-[#061626] leading-tight">
-            Send Us A
-            <span className="text-[#0038A8]"> Message</span>
+          <h2 className="mt-5 text-4xl md:text-5xl font-bold text-[#061626] leading-tight font-['Poppins']">
+            Let’s Start Your
+            <span className="text-[#00B592]"> Next Journey</span>
           </h2>
 
-          <p className="mt-6 text-slate-600 text-lg leading-relaxed">
-            Have questions about travel, bookings, visas, or corporate
-            services? Our team is ready to assist you.
+          <p className="mt-6 text-slate-600 text-lg leading-relaxed font-['Poppins']">
+            Reach out to our travel experts for bookings, corporate travel, visa
+            support, and customized packages.
           </p>
         </div>
 
-        {/* Contact Form */}
-        <div className="mt-16 max-w-xl mx-auto">
-          <div className="rounded-[2.5rem] bg-white border border-slate-100 shadow-2xl p-8 md:p-12">
+        {/* Main Layout */}
+        <div className="mt-16 grid lg:grid-cols-2 rounded-[2.5rem] overflow-hidden shadow-2xl bg-white">
+          {/* LEFT SIDE */}
+          <div className="relative bg-[#061626] p-10 md:p-14 text-white overflow-hidden">
+            {/* Glow */}
+            <div className="absolute top-0 right-0 w-60 h-60 bg-cyan-400/10 rounded-full blur-3xl" />
+
+            <div className="relative z-10">
+              <h3 className="text-3xl md:text-4xl font-bold leading-tight font-['Poppins']">
+                Get In Touch
+              </h3>
+
+              <p className="mt-5 text-white/70 leading-relaxed font-['Poppins']">
+                Our team is available to help you plan seamless travel
+                experiences anywhere in the world.
+              </p>
+
+              {/* Contact Info */}
+              <div className="mt-12 space-y-8">
+                {/* Email */}
+                <div className="flex items-start gap-5">
+                  <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <Mail size={24} className="text-[#00B592]" />
+                  </div>
+
+                  <div>
+                    <p className="font-semibold text-lg font-['Poppins']">
+                      Email Address
+                    </p>
+
+                    <p className="text-white/60 mt-1 font-['Poppins']">
+                      info@silkskytravels.com
+                    </p>
+                  </div>
+                </div>
+
+                {/* Phone */}
+                <div className="flex items-start gap-5">
+                  <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <Phone size={24} className="text-[#00B592]" />
+                  </div>
+
+                  <div>
+                    <p className="font-semibold text-lg font-['Poppins']">
+                      Phone Number
+                    </p>
+
+                    <p className="text-white/60 mt-1 font-['Poppins']">
+                      +91 98765 43210
+                    </p>
+                  </div>
+                </div>
+
+                {/* Address */}
+                <div className="flex items-start gap-5">
+                  <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <MapPin size={24} className="text-[#00B592]" />
+                  </div>
+
+                  <div>
+                    <p className="font-semibold text-lg font-['Poppins']">
+                      Office Address
+                    </p>
+
+                    <p className="text-white/60 mt-1 font-['Poppins']">
+                      Bangalore, Karnataka, India
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT SIDE FORM */}
+          <div className="p-10 md:p-14">
+            <h3 className="text-3xl font-bold text-[#061626] font-['Poppins']">
+              Send Message
+            </h3>
+
+            <p className="mt-3 text-slate-500 font-['Poppins']">
+              Fill out the form below and our team will contact you shortly.
+            </p>
+
             <form
-              className="space-y-5"
+              className="mt-10 space-y-7"
               onSubmit={(e) => e.preventDefault()}
             >
-              {/* Name + Email */}
-              <div className="grid sm:grid-cols-2 gap-5">
-                <input
-                  type="text"
-                  placeholder="Full Name"
-                  className={inputStyle}
-                />
-
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  className={inputStyle}
-                />
-              </div>
-
-              {/* Subject */}
+              {/* Name */}
               <input
                 type="text"
-                placeholder="Subject"
+                placeholder="Your Name"
                 className={inputStyle}
               />
 
+              {/* Email */}
+              <input
+                type="email"
+                placeholder="Email Address"
+                className={inputStyle}
+              />
+
+              {/* Subject */}
+              <input type="text" placeholder="Subject" className={inputStyle} />
+
               {/* Message */}
               <textarea
-                rows={6}
+                rows={5}
                 placeholder="Your Message"
                 className={`${inputStyle} resize-none`}
               />
 
               {/* Button */}
-              <Button className="group w-full rounded-2xl bg-gradient-to-r from-[#0038A8] to-[#00C2CB] py-7 text-base font-semibold text-white shadow-lg hover:shadow-cyan-500/30 transition-all duration-300">
-                <span>Send Message</span>
-
+              <Button
+                className="
+                  group
+                  mt-4
+                  rounded-2xl
+                  bg-gradient-to-r
+                  from-[#0038A8]
+                  to-[#00B592]
+                  px-8
+                  py-6
+                  text-white
+                  text-base
+                  font-semibold
+                  shadow-lg
+                  hover:scale-[1.02]
+                  transition-all
+                  duration-300
+                "
+              >
+                Send Message
                 <Send
                   size={18}
                   className="ml-2 transition-transform duration-300 group-hover:translate-x-1"

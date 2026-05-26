@@ -1,10 +1,14 @@
-import {
-  Send,
-  ListChecks,
-  ThumbsUp,
-  Plane,
-} from "lucide-react";
-
+import { Send, ListChecks, ThumbsUp, Plane } from "lucide-react";
+import emirates_logo from "@/assets/emirates-logo.png";
+import qantas_logo from "@/assets/qantas-logo.png";
+import singapore_airlines_logo from "@/assets/singapore-airlines-logo.png";
+import turkish_airlines_logo from "@/assets/turkish-airlines-logo.png";
+import air_inida_logo from "@/assets/air-india-logo.webp";
+import ana_logo from "@/assets/ana-logo.png";
+import cathay_pacific_logo from "@/assets/cathay-pacific-logo.png";
+import indigo_logo from "@/assets/indigo_logo.png";
+import airfrance_logo from "@/assets/airfrance-logo.png";
+import air_arabia_logo from "@/assets/air_arabia_logo.png";
 const steps = [
   {
     icon: Send,
@@ -35,6 +39,18 @@ const steps = [
     img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1600&auto=format&fit=crop",
   },
 ];
+const airlines = [
+  { logo: emirates_logo, className: "w-[100px]" },
+  { logo: qantas_logo, className: "w-[130px]" },
+  { logo: singapore_airlines_logo, className: "w-[150px]" },
+  { logo: turkish_airlines_logo, className: "w-[120px]" },
+  { logo: air_inida_logo, className: "w-[200px]" },
+  { logo: ana_logo, className: "w-[110px]" },
+  { logo: indigo_logo, className: "w-[120px]" },
+  { logo: cathay_pacific_logo, className: "w-[120px]" },
+  { logo: airfrance_logo, className: "w-[150px] " },
+  { logo: air_arabia_logo, className: "w-[100px]" },
+];
 
 const HowItWorks = () => {
   return (
@@ -42,18 +58,18 @@ const HowItWorks = () => {
       <div className="container mx-auto px-6">
         {/* Heading */}
         <div className="max-w-3xl mx-auto text-center">
-          <span className="text-[#00C2CB] uppercase tracking-[0.1em] text-xl font-semibold">
+          <span className="inline-flex items-center px-3 py-1 rounded-full border border-[#00CEA6] bg-[#00CEA6]/10 backdrop-blur-sm text-sm md:text-base tracking-[0.20em] text-[#00CEA6] uppercase mb-5 font-['Poppins'] shadow-md">
             How It Works
           </span>
 
-          <h2 className="mt-5 text-4xl md:text-5xl font-bold text-[#061626] leading-tight">
+          <h2 className="mt-4 text-4xl md:text-4xl font-bold text-[#061626] leading-tight font-['Poppins']">
             Your Journey
-            <span className="text-[#0038A8]"> In Four Simple Steps</span>
+            <span className="text-[#00B592]"> In Four Simple Steps</span>
           </h2>
 
-          <p className="mt-6 text-slate-600 text-lg leading-relaxed">
-            From planning to takeoff, we make every step smooth, simple,
-            and stress-free.
+          <p className="mt-5 text-slate-600 text-lg leading-relaxed font-['Poppins']">
+            From planning to takeoff, we make every step smooth, simple, and
+            stress-free.
           </p>
         </div>
 
@@ -77,7 +93,7 @@ const HowItWorks = () => {
 
                 {/* Step Number */}
                 <div className="absolute top-5 left-5 w-14 h-14 rounded-2xl bg-white/95 backdrop-blur-xl flex items-center justify-center shadow-lg">
-                  <span className="text-[#0038A8] font-bold text-lg">
+                  <span className="text-[#00B592] font-bold text-lg">
                     {step.step}
                   </span>
                 </div>
@@ -86,30 +102,78 @@ const HowItWorks = () => {
               {/* Content */}
               <div className="p-7">
                 {/* Icon */}
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#00C2CB]/10 group-hover:bg-[#0038A8] transition-all duration-300">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#00B592]/10 group-hover:bg-[#0038A8] transition-all duration-300">
                   <step.icon
                     size={26}
-                    className="text-[#00C2CB] group-hover:text-white"
+                    className="text-[#00B592] group-hover:text-white"
                   />
                 </div>
 
                 {/* Title */}
-                <h3 className="mt-6 text-2xl font-semibold text-[#061626]">
+                <h3 className="mt-6 text-2xl font-semibold text-[#061626] font-['Poppins']">
                   {step.title}
                 </h3>
 
                 {/* Description */}
-                <p className="mt-4 text-slate-600 leading-relaxed">
+                <p className="mt-4 text-slate-600 leading-relaxed font-['Poppins']">
                   {step.desc}
                 </p>
 
                 {/* Bottom Line */}
-                <div className="mt-8 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#0038A8] to-[#00C2CB] transition-all duration-300 group-hover:w-28" />
+                <div className="mt-8 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#0038A8] to-[#00B592] transition-all duration-300 group-hover:w-28" />
               </div>
             </div>
           ))}
         </div>
       </div>
+      {/* Airline Logos Scroll */}
+      <div className="mt-5">
+        <div className="relative overflow-hidden">
+          <div className="flex w-max animate-scroll gap-10">
+            {[...airlines, ...airlines].map((logo, index) => (
+              <div className="mt-24">
+                <div className="relative overflow-hidden">
+                  <div className="flex w-max animate-scroll gap-10">
+                    {[...airlines, ...airlines].map((item, index) => (
+                      <div
+                        key={index}
+                        className="
+            flex-shrink-0
+            w-[220px]
+            h-[100px]
+            flex items-center justify-center
+          "
+                      >
+                        <img
+                          src={item.logo}
+                          alt="airline"
+                          className={`${item.className} h-auto object-contain`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 350s linear infinite;
+  }
+`}</style>
     </section>
   );
 };
