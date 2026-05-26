@@ -82,7 +82,7 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* QUICK LINKS */}
+            {/* QUICK LINKSs*/}
             <div>
               <h3 className="text-lg font-semibold tracking-wide mb-6 font-['Poppins']">
                 Quick Links
