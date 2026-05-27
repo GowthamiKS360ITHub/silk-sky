@@ -14,6 +14,7 @@ import amadeus from "@/assets/amadeus_logo.png";
 import silksky_logo from "@/assets/silkSkyGIF.gif";
 import sabre from "@/assets/sabre_logo.png";
 import travel_port from "@/assets/travelport_logo.png";
+import ita from "@/assets/ita_logo.png"
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -25,8 +26,10 @@ const Footer = () => {
 
   const partnerLogos = [
     { src: amadeus, alt: "Amadeus", customWidth: "max-w-[100px]" },
-    { src: travel_port, alt: "Travelport", customWidth: "max-w-[120px]" },
-    { src: sabre, alt: "Sabre", customWidth: "max-w-[70px]" },
+    { src: ita, alt: "ITA", customWidth: "max-w-[100px]" },
+    { src: travel_port, alt: "Travelport", customWidth: "max-w-[100px]" },
+    { src: sabre, alt: "Sabre", customWidth: "max-w-[100px]" },
+     
   ];
   const quickLinks = ["Home", "About", "Services", "Contact"];
 

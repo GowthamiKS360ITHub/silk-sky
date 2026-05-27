@@ -9,6 +9,16 @@ import cathay_pacific_logo from "@/assets/cathay-pacific-logo.png";
 import indigo_logo from "@/assets/indigo_logo.png";
 import airfrance_logo from "@/assets/airfrance-logo.png";
 import air_arabia_logo from "@/assets/air_arabia_logo.png";
+import qatar from "@/assets/qatar.png"
+import korean from "@/assets/korean.png"
+import japan_airlines from "@/assets/japan_airlines.png"
+import hainan from "@/assets/hainan.png"
+import swiss from "@/assets/swiss.png"
+import eva from "@/assets/eva_airlines.png"
+import british_airways from "@/assets/british_airways.png"
+import lufthansa from "@/assets/lufthansa_airways.png"
+import starlux from "@/assets/starlux_airways.png"
+import saudia from "@/assets/saudia_airlines.png"
 const steps = [
   {
     icon: Send,
@@ -50,6 +60,16 @@ const airlines = [
   { logo: cathay_pacific_logo, className: "w-[120px]" },
   { logo: airfrance_logo, className: "w-[150px] " },
   { logo: air_arabia_logo, className: "w-[100px]" },
+  { logo: qatar, className: "w-[130px]" },
+ { logo: korean, className: "w-[140px]" },
+{ logo: japan_airlines, className: "w-[100px]" },
+{ logo: hainan, className: "w-[140px]" },
+{ logo: swiss, className: "w-[130px]" },
+{ logo: eva, className: "w-[150px]" },
+{ logo: british_airways, className: "w-[150px]" },
+{ logo: lufthansa, className: "w-[140px]" },
+{ logo: starlux, className: "w-[140px]" },
+{ logo: saudia, className: "w-[130px]" },
 ];
 
 const HowItWorks = () => {
@@ -171,7 +191,7 @@ const HowItWorks = () => {
   }
 
   .animate-scroll {
-    animation: scroll 350s linear infinite;
+    animation: scroll 1300s linear infinite;
   }
 `}</style>
     </section>
