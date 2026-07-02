@@ -1,14 +1,24 @@
 import { Send, ListChecks, ThumbsUp, Plane } from "lucide-react";
-import emirates_logo from "@/assets/emirates-logo.png";
-import qantas_logo from "@/assets/qantas-logo.png";
-import singapore_airlines_logo from "@/assets/singapore-airlines-logo.png";
-import turkish_airlines_logo from "@/assets/turkish-airlines-logo.png";
-import air_inida_logo from "@/assets/air-india-logo.webp";
-import ana_logo from "@/assets/ana-logo.png";
-import cathay_pacific_logo from "@/assets/cathay-pacific-logo.png";
+import emirates_logo from "@/assets/partners/emirates-logo.png";
+import qantas_logo from "@/assets/partners/qantas-logo.png";
+import singapore_airlines_logo from "@/assets/partners/singapore-airlines-logo.png";
+import turkish_airlines_logo from "@/assets/partners/turkish-airlines-logo.png";
+import air_inida_logo from "@/assets/partners/air-india-logo.webp";
+import air_canada_logo from "@/assets/partners/air_canada_logo.png";
+import cathay_pacific_logo from "@/assets/partners/cathay-pacific-logo.png";
 import indigo_logo from "@/assets/indigo_logo.png";
-import airfrance_logo from "@/assets/airfrance-logo.png";
-import air_arabia_logo from "@/assets/air_arabia_logo.png";
+import airfrance_logo from "@/assets/partners/airfrance-logo.png";
+import air_arabia_logo from "@/assets/partners/air_arabia_logo.png";
+import lufthansa_logo from "@/assets/partners/lufthansa_logo.png";
+import british_airways_logo from "@/assets/partners/british_airways_logo.png";
+import delta_logo from "@/assets/partners/delta_logo.png";
+import united_airlines_logo from "@/assets/partners/united_airlines_logo.png";
+import qatar_airways_logo from "@/assets/partners/qatar_airways_logo.png";
+import etihad_logo from "@/assets/partners/etihad_logo.png";
+import klm_logo from "@/assets/partners/klm_logo.png";
+import swiss_logo from "@/assets/partners/swiss_logo.png";
+import japan_airlines_logo from "@/assets/partners/japan_airlines_logo.png";
+import american_airlines_logo from "@/assets/partners/american_airlines_logo.png";
 const steps = [
   {
     icon: Send,
@@ -45,11 +55,21 @@ const airlines = [
   { logo: singapore_airlines_logo, className: "w-[150px]" },
   { logo: turkish_airlines_logo, className: "w-[120px]" },
   { logo: air_inida_logo, className: "w-[200px]" },
-  { logo: ana_logo, className: "w-[110px]" },
+  { logo: air_canada_logo, className: "w-[120px]" },
   { logo: indigo_logo, className: "w-[120px]" },
   { logo: cathay_pacific_logo, className: "w-[120px]" },
   { logo: airfrance_logo, className: "w-[150px] " },
   { logo: air_arabia_logo, className: "w-[100px]" },
+  { logo: lufthansa_logo, className: "w-[140px]" },
+  { logo: british_airways_logo, className: "w-[150px]" },
+  { logo: delta_logo, className: "w-[120px]" },
+  { logo: united_airlines_logo, className: "w-[130px]" },
+  { logo: qatar_airways_logo, className: "w-[140px]" },
+  { logo: etihad_logo, className: "w-[120px]" },
+  { logo: klm_logo, className: "w-[110px]" },
+  { logo: swiss_logo, className: "w-[100px]" },
+  { logo: japan_airlines_logo, className: "w-[130px]" },
+  { logo: american_airlines_logo, className: "w-[140px]" },
 ];
 
 const HowItWorks = () => {
@@ -127,32 +147,19 @@ const HowItWorks = () => {
         </div>
       </div>
       {/* Airline Logos Scroll */}
-      <div className="mt-5">
+      <div className="mt-20">
         <div className="relative overflow-hidden">
           <div className="flex w-max animate-scroll gap-10">
-            {[...airlines, ...airlines].map((logo, index) => (
-              <div className="mt-24">
-                <div className="relative overflow-hidden">
-                  <div className="flex w-max animate-scroll gap-10">
-                    {[...airlines, ...airlines].map((item, index) => (
-                      <div
-                        key={index}
-                        className="
-            flex-shrink-0
-            w-[220px]
-            h-[100px]
-            flex items-center justify-center
-          "
-                      >
-                        <img
-                          src={item.logo}
-                          alt="airline"
-                          className={`${item.className} h-auto object-contain`}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
+            {[...airlines, ...airlines].map((item, index) => (
+              <div
+                key={index}
+                className="flex-shrink-0 w-[220px] h-[100px] flex items-center justify-center"
+              >
+                <img
+                  src={item.logo}
+                  alt="airline"
+                  className={`${item.className} h-auto object-contain`}
+                />
               </div>
             ))}
           </div>
@@ -171,7 +178,7 @@ const HowItWorks = () => {
   }
 
   .animate-scroll {
-    animation: scroll 350s linear infinite;
+    animation: scroll 40s linear infinite;
   }
 `}</style>
     </section>

@@ -10,10 +10,11 @@ import {
   Twitter,
 } from "lucide-react";
 
-import amadeus from "@/assets/amadeus_logo.png";
+import amadeus from "@/assets/partners/amadeus_logo.png";
 import silksky_logo from "@/assets/silkSkyGIF.gif";
-import sabre from "@/assets/sabre_logo.png";
-import travel_port from "@/assets/travelport_logo.png";
+import sabre from "@/assets/partners/sabre_logo.png";
+import travel_port from "@/assets/partners/travelport_logo.png";
+import iata_logo from "@/assets/partners/iata_logo.svg";
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -24,9 +25,10 @@ const Footer = () => {
   };
 
   const partnerLogos = [
-    { src: amadeus, alt: "Amadeus", customWidth: "max-w-[100px]" },
-    { src: travel_port, alt: "Travelport", customWidth: "max-w-[120px]" },
-    { src: sabre, alt: "Sabre", customWidth: "max-w-[70px]" },
+    { src: sabre, alt: "Sabre", height: "h-6" },
+    { src: amadeus, alt: "Amadeus", height: "h-6" },
+    { src: travel_port, alt: "Travelport", height: "h-6" },
+    { src: iata_logo, alt: "IATA", height: "h-9" },
   ];
   const quickLinks = ["Home", "About", "Services", "Contact"];
 
@@ -139,12 +141,12 @@ const Footer = () => {
     {partnerLogos.map((logo, i) => (
       <div
         key={i}
-        className="h-12 px-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center hover:border-[#00CEA6]/40 hover:bg-white/10 transition-all duration-300 hover:scale-105"
+        className="h-12 flex items-center justify-center hover:scale-105 transition-all duration-300"
       >
         <img
           src={logo.src}
           alt={logo.alt}
-          className={`h-auto w-full ${logo.customWidth} object-contain brightness-0 invert opacity-75 hover:opacity-100 transition duration-300`}
+          className={`${logo.height} w-auto object-contain brightness-0 invert opacity-95 hover:opacity-100 transition duration-300`}
         />
       </div>
     ))}

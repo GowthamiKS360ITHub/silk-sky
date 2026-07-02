@@ -105,4 +105,20 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  @keyframes slow-pan-zoom {
+    0% {
+      transform: scale(1.02) translate(0, 0);
+    }
+    50% {
+      transform: scale(1.1) translate(-0.5%, -0.5%);
+    }
+    100% {
+      transform: scale(1.05) translate(0.5%, 0.5%);
+    }
+  }
+
+  .animate-slow-zoom {
+    animation: slow-pan-zoom 20s ease-in-out infinite alternate;
+  }
 }
